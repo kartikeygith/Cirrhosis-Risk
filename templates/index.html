@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Cirrhosis Risk Analyzer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <div class="brand-text">
+                    <h1>Cirrhosis Risk</h1>
+                    <span>Analyzer Suite</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-predict">
+                    <i class="fa-solid fa-hospital-user"></i> Patient Diagnosis
+                </button>
+                <button class="nav-item" id="nav-metrics">
+                    <i class="fa-solid fa-chart-line"></i> Model Performance
+                </button>
+                <button class="nav-item" id="nav-dataset">
+                    <i class="fa-solid fa-database"></i> Dataset Explorer
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="model-badge">
+                    <i class="fa-solid fa-robot"></i>
+                    <div>
+                        <span class="badge-title">Active Model</span>
+                        <span class="badge-val">Random Forest v1.0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <h2 id="page-title">Patient Diagnosis</h2>
+                    <p id="page-subtitle" class="text-secondary">Analyze clinical biomarkers to estimate liver cirrhosis risk and staging.</p>
+                </div>
+                <div class="header-right">
+                    <div class="sys-status">
+                        <span class="status-indicator online"></span>
+                        <span class="status-text">Server: Operational</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page 1: Predict (Diagnosis) -->
+            <section class="page-section active-section" id="section-predict">
+                <div class="grid-container">
+                    <!-- Input Form Column -->
+                    <div class="card glass-card form-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-id-card-clip"></i>
+                            <h3>Patient Biomarkers</h3>
+                        </div>
+                        <form id="prediction-form" class="diagnosis-form">
+                            <!-- Group 1: Demographics & Signs -->
+                            <div class="form-group-title">Demographics & Clinical Signs</div>
+                            <div class="form-row">
+                                <div class="form-control">
+                                    <label for="Age">Age (Years)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-calendar"></i>
+                                        <input type="number" id="Age" name="Age" min="1" max="120" step="0.1" required placeholder="e.g. 52.5">
+                                    </div>
+                                    <span class="help-text">Patient age in years</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Sex">Sex</label>
+                                    <div class="input-wrapper select-wrapper">
+                                        <i class="fa-solid fa-venus-mars"></i>
+                                        <select id="Sex" name="Sex" required>
+                                            <option value="F">Female</option>
+                                            <option value="M">Male</option>
+                                        </select>
+                                    </div>
+                                    <span class="help-text">Biological sex</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row three-cols">
+                                <div class="form-control">
+                                    <label for="Ascites">Ascites</label>
+                                    <div class="input-wrapper select-wrapper">
+                                        <i class="fa-solid fa-droplet"></i>
+                                        <select id="Ascites" name="Ascites">
+                                            <option value="N">Absent (No)</option>
+                                            <option value="Y">Present (Yes)</option>
+                                        </select>
+                                    </div>
+                                    <span class="help-text">Fluid in abdomen</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Hepatomegaly">Hepatomegaly</label>
+                                    <div class="input-wrapper select-wrapper">
+                                        <i class="fa-solid fa-arrows-up-down-left-right"></i>
+                                        <select id="Hepatomegaly" name="Hepatomegaly">
+                                            <option value="N">Absent (No)</option>
+                                            <option value="Y">Present (Yes)</option>
+                                        </select>
+                                    </div>
+                                    <span class="help-text">Enlarged liver</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Spiders">Spider Angiomas</label>
+                                    <div class="input-wrapper select-wrapper">
+                                        <i class="fa-solid fa-spider"></i>
+                                        <select id="Spiders" name="Spiders">
+                                            <option value="N">Absent (No)</option>
+                                            <option value="Y">Present (Yes)</option>
+                                        </select>
+                                    </div>
+                                    <span class="help-text">Spidery blood vessels</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-control">
+                                    <label for="Edema">Peripheral Edema</label>
+                                    <div class="input-wrapper select-wrapper">
+                                        <i class="fa-solid fa-shoe-prints"></i>
+                                        <select id="Edema" name="Edema">
+                                            <option value="N">No Edema</option>
+                                            <option value="S">Edema present, treated with diuretics</option>
+                                            <option value="Y">Edema present, unresolved / refractory</option>
+                                        </select>
+                                    </div>
+                                    <span class="help-text">Fluid retention in ankles/legs</span>
+                                </div>
+                            </div>
+
+                            <!-- Group 2: Key Blood Biomarkers -->
+                            <div class="form-group-title">Serum & Blood Biomarkers</div>
+                            <div class="form-row">
+                                <div class="form-control">
+                                    <label for="Bilirubin">Serum Bilirubin (mg/dL)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-vial"></i>
+                                        <input type="number" id="Bilirubin" name="Bilirubin" min="0.1" max="40.0" step="0.01" required placeholder="e.g. 1.2">
+                                    </div>
+                                    <span class="help-text">Normal: 0.2 - 1.2 mg/dL</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Albumin">Serum Albumin (g/dL)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-flask-vial"></i>
+                                        <input type="number" id="Albumin" name="Albumin" min="1.0" max="6.0" step="0.01" required placeholder="e.g. 3.5">
+                                    </div>
+                                    <span class="help-text">Normal: 3.5 - 5.0 g/dL</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-control">
+                                    <label for="Cholesterol">Serum Cholesterol (mg/dL)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-heart-pulse"></i>
+                                        <input type="number" id="Cholesterol" name="Cholesterol" min="50" max="2000" step="1" placeholder="e.g. 280 (optional)">
+                                    </div>
+                                    <span class="help-text">Normal: &lt; 200 mg/dL</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Triglycerides">Triglycerides (mg/dL)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-droplet"></i>
+                                        <input type="number" id="Triglycerides" name="Triglycerides" min="20" max="1000" step="1" placeholder="e.g. 120 (optional)">
+                                    </div>
+                                    <span class="help-text">Normal: &lt; 150 mg/dL</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row three-cols">
+                                <div class="form-control">
+                                    <label for="SGOT">AST / SGOT (U/mL)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-gauge-simple-high"></i>
+                                        <input type="number" id="SGOT" name="SGOT" min="5" max="1000" step="0.1" placeholder="e.g. 85.5">
+                                    </div>
+                                    <span class="help-text">Normal: 10 - 40 U/mL</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Alk_Phos">Alkaline Phos. (U/L)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-dna"></i>
+                                        <input type="number" id="Alk_Phos" name="Alk_Phos" min="50" max="20000" step="1" placeholder="e.g. 1200">
+                                    </div>
+                                    <span class="help-text">Normal: 44 - 147 U/L</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Copper">Urine Copper (µg/day)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-atom"></i>
+                                        <input type="number" id="Copper" name="Copper" min="1" max="1000" step="1" placeholder="e.g. 75">
+                                    </div>
+                                    <span class="help-text">Normal: 15 - 60 µg/day</span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-control">
+                                    <label for="Platelets">Platelets (x10³ / µL)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-cubes"></i>
+                                        <input type="number" id="Platelets" name="Platelets" min="10" max="1000" step="1" required placeholder="e.g. 250">
+                                    </div>
+                                    <span class="help-text">Normal: 150 - 450 x10³/µL</span>
+                                </div>
+                                <div class="form-control">
+                                    <label for="Prothrombin">Prothrombin Time (s)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                        <input type="number" id="Prothrombin" name="Prothrombin" min="5.0" max="30.0" step="0.1" required placeholder="e.g. 11.2">
+                                    </div>
+                                    <span class="help-text">Normal: 11.0 - 13.5 s</span>
+                                </div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="btn-fill-normal">
+                                    <i class="fa-solid fa-hand-holding-medical"></i> Fill Normal Patient
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="btn-fill-cirrhotic">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Fill Cirrhotic Patient
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="btn-submit">
+                                    <i class="fa-solid fa-heart-pulse"></i> Analyze Patient
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Prediction Results Column -->
+                    <div class="card glass-card result-card" id="results-panel">
+                        <!-- Default Idle View -->
+                        <div class="result-idle" id="result-idle-view">
+                            <div class="idle-pulse-icon">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <h3>Diagnostic Results Pending</h3>
+                            <p>Fill out the clinical parameters on the left and click **Analyze Patient** to compute the liver cirrhosis staging and risk prediction.</p>
+                            <div class="info-highlights">
+                                <div class="highlight-item">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span>Instant Inference</span>
+                                </div>
+                                <div class="highlight-item">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>Zero Data Leakage</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- loading view -->
+                        <div class="result-loading d-none" id="result-loading-view">
+                            <div class="spinner"></div>
+                            <h3>Running AI Inference...</h3>
+                            <p>Random Forest classifier evaluating biomarker combinations.</p>
+                        </div>
+
+                        <!-- Real Results View -->
+                        <div class="result-active d-none" id="result-active-view">
+                            <div class="card-header border-none">
+                                <i class="fa-solid fa-square-poll-vertical"></i>
+                                <h3>Diagnosis Analysis</h3>
+                            </div>
+                            
+                            <!-- Gauge & Risk Stats -->
+                            <div class="risk-overview">
+                                <div class="gauge-container">
+                                    <svg class="risk-gauge" viewBox="0 0 120 120">
+                                        <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                                        <circle class="gauge-progress" cx="60" cy="60" r="50" style="stroke-dasharray: 314.16; stroke-dashoffset: 314.16;"></circle>
+                                    </svg>
+                                    <div class="gauge-labels">
+                                        <span class="gauge-value" id="res-risk-percent">0%</span>
+                                        <span class="gauge-label">RISK SCORE</span>
+                                    </div>
+                                </div>
+                                <div class="risk-details">
+                                    <div class="risk-badge-wrapper">
+                                        <span class="risk-badge" id="res-risk-category">Low Risk</span>
+                                    </div>
+                                    <div class="stage-alert-box">
+                                        <span class="stage-tag" id="res-stage-tag">Stage 1</span>
+                                        <p id="res-stage-desc" class="stage-desc">Stage 1: Mild or portal fibrosis.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stages Probabilities Grid -->
+                            <div class="prob-distribution">
+                                <h4>Stage Probability Distribution</h4>
+                                <div class="prob-grid">
+                                    <div class="prob-col">
+                                        <span class="prob-stage">Stage 1</span>
+                                        <div class="bar-container"><div class="bar" id="bar-stage1" style="width: 0%;"></div></div>
+                                        <span class="prob-val" id="val-stage1">0%</span>
+                                    </div>
+                                    <div class="prob-col">
+                                        <span class="prob-stage">Stage 2</span>
+                                        <div class="bar-container"><div class="bar" id="bar-stage2" style="width: 0%;"></div></div>
+                                        <span class="prob-val" id="val-stage2">0%</span>
+                                    </div>
+                                    <div class="prob-col">
+                                        <span class="prob-stage">Stage 3</span>
+                                        <div class="bar-container"><div class="bar" id="bar-stage3" style="width: 0%;"></div></div>
+                                        <span class="prob-val" id="val-stage3">0%</span>
+                                    </div>
+                                    <div class="prob-col">
+                                        <span class="prob-stage">Stage 4</span>
+                                        <div class="bar-container"><div class="bar" id="bar-stage4" style="width: 0%;"></div></div>
+                                        <span class="prob-val" id="val-stage4">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Explainer/Insights section -->
+                            <div class="explainer-section">
+                                <h4>Biomarker Contribution</h4>
+                                <ul class="insight-list" id="res-insights">
+                                    <!-- Dynamic list items -->
+                                </ul>
+                            </div>
+
+                            <!-- Medical Disclaimer -->
+                            <div class="disclaimer-box">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <p><strong>Medical Disclaimer:</strong> This application is a clinical support software prototype demonstrating Random Forest classification. Predictions should be interpreted by certified medical professionals and not substitute formal diagnosis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 2: Model Performance -->
+            <section class="page-section" id="section-metrics">
+                <div class="grid-container two-equal-cols">
+                    <!-- Metrics Card -->
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-square-poll-horizontal"></i>
+                            <h3>Performance Stances</h3>
+                        </div>
+                        <div class="metric-highlights">
+                            <div class="metric-circle-card">
+                                <span class="metric-num" id="metric-accuracy">0.0%</span>
+                                <span class="metric-name">Cross-Validated Accuracy</span>
+                            </div>
+                            <div class="metric-bullets">
+                                <div class="bullet-item">
+                                    <span class="bullet-label">Classifier Type:</span>
+                                    <span class="bullet-val">Random Forest Ensemble</span>
+                                </div>
+                                <div class="bullet-item">
+                                    <span class="bullet-label">Trees Trained:</span>
+                                    <span class="bullet-val">150 Decision Trees</span>
+                                </div>
+                                <div class="bullet-item">
+                                    <span class="bullet-label">Balanced Weights:</span>
+                                    <span class="bullet-val">Enabled (SMOTE alternative)</span>
+                                </div>
+                                <div class="bullet-item">
+                                    <span class="bullet-label">Validation Set Split:</span>
+                                    <span class="bullet-val">Stratified 20% Holdout</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <h4>Feature Importance Score</h4>
+                            <canvas id="importanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Staging matrix and explanation -->
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-grid-3x3"></i>
+                            <h3>Confusion Matrix</h3>
+                        </div>
+                        <p class="text-secondary text-sm">Visualizing how predictions match actual clinical staging in the Mayo validation set.</p>
+                        
+                        <div class="matrix-container" id="matrix-wrapper">
+                            <!-- Matrix cells injected by JS -->
+                        </div>
+                        
+                        <div class="stage-info-cards">
+                            <h4>Mayo Histological Definitions</h4>
+                            <div class="def-row">
+                                <span class="def-num s1">Stage 1</span>
+                                <p>Portal tract infiltration. Normal hepatocyte structure remains intact, without cell loss.</p>
+                            </div>
+                            <div class="def-row">
+                                <span class="def-num s2">Stage 2</span>
+                                <p>Periportal fibrosis. Expansion of portal tracts into lobules with early biliary necrosis.</p>
+                            </div>
+                            <div class="def-row">
+                                <span class="def-num s3">Stage 3</span>
+                                <p>Septal fibrosis. Bridging bands of fibrous tissue connect portal and central tracts.</p>
+                            </div>
+                            <div class="def-row">
+                                <span class="def-num s4">Stage 4</span>
+                                <p><strong>Liver Cirrhosis.</strong> Severe diffuse nodules surrounded by dense fibrous scar tissue.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 3: Dataset Explorer -->
+            <section class="page-section" id="section-dataset">
+                <div class="grid-container two-equal-cols">
+                    <!-- Dataset overview card -->
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <h3>Cohort Staging Ratios</h3>
+                        </div>
+                        <div class="dataset-totals">
+                            <div class="total-big">
+                                <span id="ds-total-patients">0</span>
+                                <label>Study Patients</label>
+                            </div>
+                            <div class="total-desc">
+                                <p>Original clinical trial cohort (1974–1984) hosted by the <strong>Mayo Clinic</strong>. The dataset records comprehensive blood work, demographics, and clinical outcomes.</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="stagePieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Feature stats card -->
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-table-list"></i>
+                            <h3>Biomarker Medians & Ranges</h3>
+                        </div>
+                        <p class="text-secondary text-sm">Medians and ranges calculated from the training data. Used for auto-imputation of missing parameters.</p>
+                        <div class="table-container">
+                            <table class="data-table" id="biomarker-table">
+                                <thead>
+                                    <tr>
+                                        <th>Biomarker</th>
+                                        <th>Median</th>
+                                        <th>Range (Min - Max)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
