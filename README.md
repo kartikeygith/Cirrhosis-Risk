@@ -24,7 +24,7 @@ Ensure you have Python 3.8+ installed on your system.
 
 ### 1. Set Up the Directory
 We recommend running this project from its native folder:
-`C:\Users\HP\.gemini\antigravity\scratch\liver_cirrhosis_predictor`
+`C:\Users\HP\scratch\liver_cirrhosis_predictor`
 
 ### 2. Install Dependencies
 Open your command terminal, navigate to the folder, and run:
